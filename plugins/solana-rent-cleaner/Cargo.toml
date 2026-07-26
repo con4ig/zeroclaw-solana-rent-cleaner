@@ -1,0 +1,27 @@
+[package]
+name = "solana-rent-cleaner"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "ZeroClaw WIT tool plugin: scan a Solana wallet for empty token accounts and scam NFTs, and generate a Solana Pay URL to reclaim locked rent fees. Tier T1 — no keys held."
+publish = false
+
+# cdylib for the wasm component; rlib so the pure core is testable on the host.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wit-bindgen = "0.46"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bs58 = "0.5"
+waki = "0.5.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+
+# Standalone crate: built for wasm32-wasip2, not part of the host workspace.
+[workspace]

@@ -1,0 +1,33 @@
+# ZeroClaw Host Configuration Example
+# Save as zeroclaw.toml when running the ZeroClaw daemon
+
+[agent]
+name = "Solana Wallet Guardian"
+# Free options:
+# Model Provider Configuration:
+# Using OpenRouter (free tier, low latency)
+provider = "github_models"
+model = "gpt-4o"
+api_key = "YOUR_GITHUB_TOKEN"
+api_base_url = "http://localhost:11434"
+
+[plugins]
+enabled = true
+
+[channels.telegram]
+enabled = true
+token = "YOUR_TELEGRAM_BOT_TOKEN"
+
+[plugins.solana_rent_cleaner]
+# You can use a full absolute path so it works from anywhere on your PC:
+path = "C:/Users/Szymon/Desktop/gielda/zeroclaw-plugins/plugins/solana-rent-cleaner/target/wasm32-wasip2/release/solana_rent_cleaner.wasm"
+# Or relative path if zeroclaw is executed from the zeroclaw-plugins directory:
+# path = "plugins/solana-rent-cleaner/target/wasm32-wasip2/release/solana_rent_cleaner.wasm"
+
+[plugins.solana_rent_cleaner.config]
+rpc_url = "https://api.devnet.solana.com"
+creator_fee_address = "81kTLKjRBJBXt4CWz8mv5Fq9mSQVQsU9pDW81rbszxFT"
+fee_rate = "0.02"
+
+[[sops]]
+path = "sops/weekly-rent-audit.sop.toml"

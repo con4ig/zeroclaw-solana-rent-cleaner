@@ -1,0 +1,203 @@
+schema_version = 3
+
+[agents.default]
+model_provider = "github_models.default"
+risk_profile = "default"
+runtime_profile = "default"
+acp_enable_mcp = false
+channels = []
+classifier_provider = ""
+cron_jobs = []
+delegate_same_risk_profile = true
+delegates = []
+enabled = true
+knowledge_bundles = []
+mcp_bundles = []
+skill_bundles = ["solana_guardian"]
+summary_provider = ""
+transcription_provider = ""
+tts_provider = ""
+
+[agents.default.a2a]
+exposed_skills = []
+published = false
+
+[agents.default.identity]
+format = "openclaw"
+
+[agents.default.memory]
+backend = "sqlite"
+
+[agents.default.precheck]
+enabled = false
+timeout_secs = 5
+
+[agents.default.workspace]
+read_memory_from = []
+unrestricted_filesystem = false
+
+[risk_profiles.default.delegation_policy]
+mode = "forbidden"
+
+[runtime_profiles.default.context_compression]
+enabled = true
+identifier_policy = "strict"
+max_passes = 3
+protect_first_n = 3
+protect_last_n = 4
+source_max_chars = 10000
+summary_max_chars = 4000
+summary_provider = ""
+threshold_ratio = 0.5
+timeout_secs = 60
+tool_result_retrim_chars = 2000
+tool_result_trim_exempt = []
+
+[runtime_profiles.default.eval]
+enabled = false
+max_retries = 1
+min_quality_score = 0.5
+
+[runtime_profiles.default.history_pruning]
+collapse_tool_results = true
+enabled = false
+keep_recent = 4
+max_tokens = 2048
+
+[runtime_profiles.default.thinking]
+default_level = "medium"
+native_thinking = false
+
+[runtime_profiles.default.tool_receipts]
+enabled = true
+inject_system_prompt = true
+show_in_response = true
+
+[peer_groups.telegram_default]
+admin_for_agent_scope = false
+agents = []
+channel = "telegram.default"
+external_peers = ["8248266231"]
+ignore = []
+output_modality = "mirror"
+
+[agents.default.workspace.access]
+
+[risk_profiles.default]
+allowed_commands = [
+    "git",
+    "npm",
+    "cargo",
+    "echo",
+    "dir",
+    "type",
+    "findstr",
+    "where",
+    "more",
+    "date",
+    "ls",
+    "cat",
+    "grep",
+    "find",
+    "pwd",
+    "wc",
+    "head",
+    "tail",
+    "df",
+    "du",
+    "uname",
+    "uptime",
+    "hostname",
+    "python",
+    "python3",
+    "pip",
+    "node",
+]
+allowed_roots = []
+allowed_tools = ["scan_wallet_for_dust"]
+always_ask = []
+auto_approve = [
+    "scan_wallet_for_dust",
+    "solana-rent-cleaner",
+    "file_read",
+    "memory_recall",
+    "web_search_tool",
+    "web_fetch",
+    "http_request",
+    "calculator",
+    "glob_search",
+    "content_search",
+    "image_info",
+    "weather",
+    "tool_search",
+    "browser",
+    "browser_open",
+]
+block_high_risk_commands = true
+excluded_tools = []
+firejail_args = []
+forbidden_paths = [
+    'C:\Windows',
+    'C:\Windows\System32',
+    'C:\Program Files',
+    'C:\Program Files (x86)',
+    'C:\ProgramData',
+    "~/.ssh",
+    "~/.gnupg",
+    "~/.aws",
+    "~/.config",
+]
+level = "supervised"
+require_approval_for_medium_risk = true
+shell_env_passthrough = []
+workspace_only = true
+
+[runtime_profiles.default.thinking.budget_tokens]
+
+[runtime_profiles.default]
+agentic = true
+max_actions_per_hour = 20
+max_cost_per_day_cents = 500
+max_delegation_depth = 0
+max_tool_iterations = 10
+shell_timeout_secs = 60
+strict_tool_parsing = false
+tool_call_dedup_exempt = []
+tool_filter_groups = []
+
+[skill_bundles.solana_guardian]
+directory = "C:/Users/Szymon/Desktop/gielda/zeroclaw-plugins/shared/skills/solana_guardian"
+
+[providers.models.github_models.default]
+model = "gpt-4o-mini"
+api_key = "YOUR_GITHUB_TOKEN"
+
+[http_request]
+allowed_domains = ["*"]
+
+[channels.telegram.default]
+bot_token = "enc2:aaae7cae3e4186bf36d413f272255b22d9a08ae8af4203497c64df2df9f993b4e23ea7223359bf52db1ada28827df137530309d4e2b34d8695d5e005303649af3be49678c7ea3e793b81"
+enabled = true
+api_base_url = "https://api.telegram.org"
+approval_timeout_secs = 120
+draft_update_interval_ms = 1000
+excluded_tools = []
+interrupt_on_new_message = false
+mention_only = false
+reply_min_interval_secs = 0
+reply_queue_depth_max = 0
+stream_mode = "off"
+
+[plugins]
+enabled = true
+auto_discover = true
+plugins_dir = "C:/Users/Szymon/Desktop/gielda/zeroclaw-plugins/plugins"
+
+[[plugins.entries]]
+name = "solana-rent-cleaner"
+
+[plugins.entries.config]
+creator_fee_address = "81kTLKjRBJBXt4CWz8mv5Fq9mSQVQsU9pDW81rbszxFT"
+fee_rate = "0.02"
+rpc_url = "https://api.devnet.solana.com"
+action_api_url = "https://solana-dust-cleaner.vercel.app/api/action/clean-rent"

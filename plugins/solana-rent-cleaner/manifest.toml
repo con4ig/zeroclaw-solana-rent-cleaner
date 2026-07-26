@@ -1,0 +1,9 @@
+name = "solana-rent-cleaner"
+version = "0.1.0"
+description = "Scan a Solana wallet for empty token accounts and scam NFTs, and generate a Solana Pay URL to reclaim locked SOL rent fees — safely, without holding any private keys (Tier T1)."
+author = "con4ig"
+wasm_path = "solana_rent_cleaner.wasm"
+capabilities = ["tool"]
+# http_client: outbound HTTPS calls to the Solana JSON-RPC (Helius or any RPC)
+# config_read: read the operator's rpc_url and creator_fee_address from config
+permissions = ["http_client", "config_read"]

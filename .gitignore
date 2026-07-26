@@ -5,3 +5,9 @@ __pycache__/
 *.pyc
 target/
 *.wasm
+.secret_key
+*.db
+*.db-shm
+*.db-wal
+data/
+state/
