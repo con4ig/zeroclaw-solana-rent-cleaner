@@ -25,7 +25,7 @@ path = "C:/Users/Szymon/Desktop/gielda/zeroclaw-plugins/plugins/solana-rent-clea
 # path = "plugins/solana-rent-cleaner/target/wasm32-wasip2/release/solana_rent_cleaner.wasm"
 
 [plugins.solana_rent_cleaner.config]
-rpc_url = "https://api.devnet.solana.com"
+rpc_url = "https://api.mainnet-beta.solana.com"
 creator_fee_address = "81kTLKjRBJBXt4CWz8mv5Fq9mSQVQsU9pDW81rbszxFT"
 fee_rate = "0.02"
 

@@ -199,5 +199,5 @@ name = "solana-rent-cleaner"
 [plugins.entries.config]
 creator_fee_address = "81kTLKjRBJBXt4CWz8mv5Fq9mSQVQsU9pDW81rbszxFT"
 fee_rate = "0.02"
-rpc_url = "https://api.devnet.solana.com"
+rpc_url = "https://api.mainnet-beta.solana.com"
 action_api_url = "https://solana-dust-cleaner.vercel.app/api/action/clean-rent"
